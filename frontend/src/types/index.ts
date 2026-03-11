@@ -49,7 +49,8 @@ export interface GameEvent {
 export interface GameStartedPayload {
   sessionId: number
   firstTurnUserId: number
-  yourMaskedWord: string   // solo contiene la palabra de ESTE jugador
+  yourMaskedWord: string       // solo contiene la palabra de ESTE jugador
+  opponentMaskedWord: string   // palabra del rival (solo underscores al inicio)
   category: string | null
 }
 

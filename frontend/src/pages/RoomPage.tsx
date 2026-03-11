@@ -81,7 +81,7 @@ export default function RoomPage() {
     const unsubGame = socketService.subscribe('/user/queue/game', (raw: any) => {
       if (raw.type === 'GAME_STARTED') {
         const p = raw.payload as GameStartedPayload
-        setSessionStarted(p.sessionId, p.firstTurnUserId, p.yourMaskedWord, p.category)
+        setSessionStarted(p.sessionId, p.firstTurnUserId, p.yourMaskedWord, p.opponentMaskedWord, p.category)
         navigate(`/game/${p.sessionId}`)
       }
     })

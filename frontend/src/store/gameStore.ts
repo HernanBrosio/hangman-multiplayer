@@ -25,7 +25,7 @@ interface GameState {
 
   // Setters
   setRoom:              (room: RoomResponse) => void
-  setSessionStarted:    (sessionId: number, firstTurnUserId: number, myMaskedWord: string, category: string | null) => void
+  setSessionStarted:    (sessionId: number, firstTurnUserId: number, myMaskedWord: string, opponentMaskedWord: string, category: string | null) => void
   restoreSession:       (sessionId: number, currentTurnUserId: number, my: PlayerStateDto, opp: OpponentStateDto) => void
   updateMyState:        (maskedWord: string, wrongGuesses: number, status: PlayerStatus) => void
   updateOpponentState:  (maskedWord: string, wrongGuesses: number, status: PlayerStatus) => void
@@ -47,13 +47,13 @@ export const useGameStore = create<GameState>()((set) => ({
 
   setRoom: (room) => set({ room }),
 
-  setSessionStarted: (sessionId, firstTurnUserId, myMaskedWord, category) =>
+  setSessionStarted: (sessionId, firstTurnUserId, myMaskedWord, opponentMaskedWord, category) =>
     set({
       sessionId,
       currentTurnUserId:      firstTurnUserId,
       category,
       myState:                { maskedWord: myMaskedWord, wrongGuesses: 0, status: 'PLAYING' },
-      opponentState:          { maskedWord: '', wrongGuesses: 0, status: 'PLAYING' },
+      opponentState:          { maskedWord: opponentMaskedWord, wrongGuesses: 0, status: 'PLAYING' },
       opponentGuessedLetters: [],
       gameOver:               null,
     }),

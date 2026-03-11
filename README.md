@@ -345,6 +345,7 @@ Header: Authorization: Bearer <token>
     "sessionId": 1,
     "firstTurnUserId": 42,
     "yourMaskedWord": "_ _ _ _ _ _",
+    "opponentMaskedWord": "_ _ _ _ _ _ _ _",
     "category": "DEPORTES"
   }
 }
@@ -470,7 +471,7 @@ solo_games (
 Cada jugador tiene su propia instancia `PlayerGameState` en la base de datos. El turno actual se persiste en `game_sessions.current_turn_user_id`, lo que permite recuperar el estado correcto tras un refresco. La lógica de `GameEngine.nextTurn()` salta automáticamente a jugadores que ya terminaron (no PLAYING).
 
 ### Privacidad de las palabras
-`GAME_STARTED` se envía por canal privado (`/user/queue/game`) con el campo `yourMaskedWord` individualizado. El servidor nunca envía la palabra completa del rival — solo la versión enmascarada.
+`GAME_STARTED` se envía por canal privado (`/user/queue/game`) con `yourMaskedWord` y `opponentMaskedWord` individualizados para cada jugador. Cada uno recibe su propia palabra enmascarada y la del rival (solo guiones al inicio). El servidor nunca envía la palabra completa del rival — solo la versión enmascarada.
 
 ### GameEngine como módulo puro
 La lógica central del juego (`processGuess`, `nextTurn`, `isGameOver`) está en `GameEngine`, un componente Spring sin dependencias de red ni base de datos. Es trivialmente testeable de forma unitaria.

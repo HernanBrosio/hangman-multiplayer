@@ -107,19 +107,21 @@ class GameService(
 
         // Notificamos a cada jugador por separado para que NO vean la palabra del otro.
         listOf(
-            room.host.username to hostState.getMaskedWord(),
-            guest.username     to guestState.getMaskedWord()
-        ).forEach { (username, maskedWord) ->
+            room.host.username to Pair(hostState.getMaskedWord(), guestState.getMaskedWord()),
+            guest.username     to Pair(guestState.getMaskedWord(), hostState.getMaskedWord())
+        ).forEach { (username, words) ->
+            val (yourWord, opponentWord) = words
             messaging.convertAndSendToUser(
                 username,
                 "/queue/game",
                 GameEvent(
                     type    = "GAME_STARTED",
                     payload = GameStartedPayload(
-                        sessionId       = session.id,
-                        firstTurnUserId = room.host.id,
-                        yourMaskedWord  = maskedWord,
-                        category        = category
+                        sessionId          = session.id,
+                        firstTurnUserId    = room.host.id,
+                        yourMaskedWord     = yourWord,
+                        opponentMaskedWord = opponentWord,
+                        category           = category
                     )
                 )
             )

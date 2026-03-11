@@ -61,7 +61,8 @@ data class PlayerEndState(
 data class GameStartedPayload(
     val sessionId: Long,
     val firstTurnUserId: Long,
-    val yourMaskedWord: String, // personalizado por jugador (enviamos uno a cada uno)
+    val yourMaskedWord: String,      // personalizado por jugador (enviamos uno a cada uno)
+    val opponentMaskedWord: String,  // palabra del rival (solo underscores al inicio)
     val category: String?
 )
 
